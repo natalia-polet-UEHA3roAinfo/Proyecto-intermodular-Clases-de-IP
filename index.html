@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IP SUBNET CALCULATOR // CYBERNET</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       VIDEO BACKGROUND
+  ═══════════════════════════════════════════ -->
+  <div class="video-wrap">
+    <video id="bg-video" autoplay loop muted playsinline>
+      <source src="fondoo.mp4" type="video/mp4" />
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCANLINES EFFECT
+  ═══════════════════════════════════════════ -->
+  <div class="scanlines"></div>
+
+  <!-- ═══════════════════════════════════════════
+       GRID PARTICLES (decorativo)
+  ═══════════════════════════════════════════ -->
+  <div class="grid-bg"></div>
+
+ 
+<header class="hdr">
+  <div class="logo-box" title="Logo Institucional">
+    <div class="logo-inner">
+      <img src="logoHA.jpg" alt="Logo Hispano América" class="logo-img">
+      <span class="logo-text">UNIDAD EDUCATIVA "HISPANO AMERICA"</span>
+    </div>
+  </div>
+  
+  </header>
+
+    <!-- Título central -->
+    <div class="hdr-center">
+      <div class="hdr-badge">PROYECTO INTERDICIPLINARIO</div>
+      <h1 class="hdr-title">CALCULO DE IP / SUBNETEO </h1>
+      <p class="hdr-sub">// CLASIFICACIÓN DE DIRECCIONES IPv4 — CLASES A · B · C</p>
+    </div>
+
+    <!-- Status indicators -->
+    <div class="hdr-status">
+      <div class="status-item">
+        <span class="status-dot pulse"></span>
+        <span>Activo</span>
+      </div>
+      <div class="status-item">
+        <span class="status-dot pulse2"></span>
+        <span>Hora</span>
+      </div>
+      <div class="status-item" id="clock-display">00:00:00</div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN APP
+  ═══════════════════════════════════════════ -->
+  <main class="app">
+
+    <!-- ─── PANEL 1: SELECCIÓN DE CLASE ─── -->
+    <section class="panel panel-class" id="panel-class">
+      <div class="panel-header">
+        <span class="panel-icon">⬡</span>
+        <h2>SELECCIÓN DE CLASE IP</h2>
+        <span class="panel-line"></span>
+      </div>
+
+      <div class="class-grid">
+        <!-- Clase A -->
+        <button class="class-card" id="btnA" onclick="selectClass('A')" title="Clase A">
+          <div class="class-card-glow"></div>
+          <div class="class-badge">A</div>
+          <div class="class-info">
+            <div class="class-range">1.0.0.0 — 127.255.255.255</div>
+            <div class="class-mask">Máscara: 255.0.0.0 &nbsp;/8</div>
+            <div class="class-hosts">Hosts: ~16M por red</div>
+          </div>
+          <div class="class-icon-net">
+            <svg viewBox="0 0 60 40" width="60" height="40">
+              <rect x="1" y="1" width="58" height="38" rx="4" stroke="currentColor" stroke-width="1.2" fill="none"/>
+              <circle cx="10" cy="20" r="4" fill="currentColor" opacity=".7"/>
+              <circle cx="30" cy="10" r="4" fill="currentColor" opacity=".7"/>
+              <circle cx="50" cy="20" r="4" fill="currentColor" opacity=".7"/>
+              <circle cx="30" cy="30" r="4" fill="currentColor" opacity=".7"/>
+              <line x1="10" y1="20" x2="30" y2="10" stroke="currentColor" stroke-width="1" opacity=".5"/>
+              <line x1="30" y1="10" x2="50" y2="20" stroke="currentColor" stroke-width="1" opacity=".5"/>
+              <line x1="50" y1="20" x2="30" y2="30" stroke="currentColor" stroke-width="1" opacity=".5"/>
+              <line x1="30" y1="30" x2="10" y2="20" stroke="currentColor" stroke-width="1" opacity=".5"/>
+            </svg>
+          </div>
+          <div class="class-selected-badge">SELECCIONADA</div>
+        </button>
+
+        <!-- Clase B -->
+        <button class="class-card" id="btnB" onclick="selectClass('B')" title="Clase B">
+          <div class="class-card-glow"></div>
+          <div class="class-badge">B</div>
+          <div class="class-info">
+            <div class="class-range">128.0.0.0 — 191.255.255.255</div>
+            <div class="class-mask">Máscara: 255.255.0.0 &nbsp;/16</div>
+            <div class="class-hosts">Hosts: ~65K por red</div>
+          </div>
+          <div class="class-icon-net">
+            <svg viewBox="0 0 60 40" width="60" height="40">
+              <rect x="1" y="1" width="58" height="38" rx="4" stroke="currentColor" stroke-width="1.2" fill="none"/>
+              <circle cx="30" cy="8" r="3.5" fill="currentColor" opacity=".7"/>
+              <circle cx="15" cy="20" r="3.5" fill="currentColor" opacity=".7"/>
+              <circle cx="45" cy="20" r="3.5" fill="currentColor" opacity=".7"/>
+              <circle cx="10" cy="32" r="3.5" fill="currentColor" opacity=".7"/>
+              <circle cx="30" cy="32" r="3.5" fill="currentColor" opacity=".7"/>
+              <circle cx="50" cy="32" r="3.5" fill="currentColor" opacity=".7"/>
+              <line x1="30" y1="8" x2="15" y2="20" stroke="currentColor" stroke-width="1" opacity=".5"/>
+              <line x1="30" y1="8" x2="45" y2="20" stroke="currentColor" stroke-width="1" opacity=".5"/>
+              <line x1="15" y1="20" x2="10" y2="32" stroke="currentColor" stroke-width="1" opacity=".5"/>
+              <line x1="15" y1="20" x2="30" y2="32" stroke="currentColor" stroke-width="1" opacity=".5"/>
+              <line x1="45" y1="20" x2="30" y2="32" stroke="currentColor" stroke-width="1" opacity=".5"/>
+              <line x1="45" y1="20" x2="50" y2="32" stroke="currentColor" stroke-width="1" opacity=".5"/>
+            </svg>
+          </div>
+          <div class="class-selected-badge">SELECCIONADA</div>
+        </button>
+
+        <!-- Clase C -->
+        <button class="class-card" id="btnC" onclick="selectClass('C')" title="Clase C">
+          <div class="class-card-glow"></div>
+          <div class="class-badge">C</div>
+          <div class="class-info">
+            <div class="class-range">192.0.0.0 — 223.255.255.255</div>
+            <div class="class-mask">Máscara: 255.255.255.0 &nbsp;/24</div>
+            <div class="class-hosts">Hosts: 254 por red</div>
+          </div>
+          <div class="class-icon-net">
+            <svg viewBox="0 0 60 40" width="60" height="40">
+              <rect x="1" y="1" width="58" height="38" rx="4" stroke="currentColor" stroke-width="1.2" fill="none"/>
+              <circle cx="30" cy="8" r="3.5" fill="currentColor" opacity=".8"/>
+              <circle cx="8"  cy="20" r="3" fill="currentColor" opacity=".6"/>
+              <circle cx="18" cy="20" r="3" fill="currentColor" opacity=".6"/>
+              <circle cx="30" cy="20" r="3" fill="currentColor" opacity=".6"/>
+              <circle cx="42" cy="20" r="3" fill="currentColor" opacity=".6"/>
+              <circle cx="52" cy="20" r="3" fill="currentColor" opacity=".6"/>
+              <line x1="30" y1="8" x2="8"  y2="20" stroke="currentColor" stroke-width="1" opacity=".4"/>
+              <line x1="30" y1="8" x2="18" y2="20" stroke="currentColor" stroke-width="1" opacity=".4"/>
+              <line x1="30" y1="8" x2="30" y2="20" stroke="currentColor" stroke-width="1" opacity=".4"/>
+              <line x1="30" y1="8" x2="42" y2="20" stroke="currentColor" stroke-width="1" opacity=".4"/>
+              <line x1="30" y1="8" x2="52" y2="20" stroke="currentColor" stroke-width="1" opacity=".4"/>
+            </svg>
+          </div>
+          <div class="class-selected-badge">SELECCIONADA</div>
+        </button>
+      </div>
+
+      <!-- Rango de clase seleccionada -->
+      <div class="range-display" id="range-display">
+        <span class="range-label">RANGO DE CLASE:</span>
+        <span id="range-start" class="range-val">—</span>
+        <span class="range-sep">⟶</span>
+        <span id="range-end" class="range-val">—</span>
+      </div>
+    </section>
+
+    <!-- ─── PANEL 2: INGRESO DE IP ─── -->
+    <section class="panel panel-ip" id="panel-ip" style="display:none">
+      <div class="panel-header">
+        <span class="panel-icon">◈</span>
+        <h2>CONFIGURACIÓN DE DIRECCIÓN IP</h2>
+        <span class="panel-line"></span>
+      </div>
+
+      <div class="ip-form">
+        <!-- Octetos -->
+        <div class="octets-wrap">
+          <div class="octet-group">
+            <label class="octet-label">OCT. 1</label>
+            <input class="octet-input" id="oct1" type="text" inputmode="numeric" maxlength="3" placeholder="0" autocomplete="off" />
+          </div>
+          <div class="octet-dot">.</div>
+          <div class="octet-group">
+            <label class="octet-label">OCT. 2</label>
+            <input class="octet-input" id="oct2" type="text" inputmode="numeric" maxlength="3" placeholder="0" autocomplete="off" />
+          </div>
+          <div class="octet-dot">.</div>
+          <div class="octet-group">
+            <label class="octet-label">OCT. 3</label>
+            <input class="octet-input" id="oct3" type="text" inputmode="numeric" maxlength="3" placeholder="0" autocomplete="off" />
+          </div>
+          <div class="octet-dot">.</div>
+          <div class="octet-group">
+            <label class="octet-label">OCT. 4</label>
+            <input class="octet-input" id="oct4" type="text" inputmode="numeric" maxlength="3" placeholder="0" autocomplete="off" />
+          </div>
+        </div>
+
+        <!-- Live IP preview -->
+        <div class="ip-preview-row">
+          <span class="ip-preview-label">IP ACTUAL:</span>
+          <span class="ip-preview-val" id="ip-live">_._._._</span>
+        </div>
+
+        <!-- Número de subredes -->
+        <div class="subnets-row">
+          <label class="subnet-label">NÚMERO DE SUBREDES <span class="subnet-hint">(máx. 62)</span></label>
+          <input class="subnet-input" id="numSubnets" type="text" inputmode="numeric" maxlength="2" placeholder="1–62" autocomplete="off" />
+        </div>
+
+        <!-- Botones -->
+        <div class="btn-row">
+          <button class="btn btn-verify" id="btnVerify" onclick="verifyAndGenerate()">
+            <span class="btn-glow"></span>
+            <span class="btn-icon">▶</span>
+            <span>VERIFICAR &amp; GENERAR</span>
+          </button>
+          <button class="btn btn-clear" id="btnClear" onclick="resetAll()">
+            <span class="btn-glow"></span>
+            <span class="btn-icon">⟳</span>
+            <span>ELIMINAR / RESET</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PANEL 3: RESULTADOS GENERALES ─── -->
+    <section class="panel panel-result" id="panel-result" style="display:none">
+      <div class="panel-header">
+        <span class="panel-icon">◉</span>
+        <h2>ANÁLISIS DE RED</h2>
+        <span class="panel-line"></span>
+      </div>
+
+      <div class="result-cards">
+        <div class="result-card" id="rc-ip">
+          <div class="rc-label">DIRECCIÓN IP</div>
+          <div class="rc-val" id="rc-ip-val">—</div>
+          <div class="rc-icon">⬡</div>
+        </div>
+        <div class="result-card" id="rc-mask">
+          <div class="rc-label">MÁSCARA DE SUBRED</div>
+          <div class="rc-val" id="rc-mask-val">—</div>
+          <div class="rc-icon">⬡</div>
+        </div>
+        <div class="result-card" id="rc-cidr">
+          <div class="rc-label">NOTACIÓN CIDR</div>
+          <div class="rc-val" id="rc-cidr-val">—</div>
+          <div class="rc-icon">⬡</div>
+        </div>
+        <div class="result-card" id="rc-hosts">
+          <div class="rc-label">HOSTS POR SUBRED</div>
+          <div class="rc-val" id="rc-hosts-val">—</div>
+          <div class="rc-icon">⬡</div>
+        </div>
+        <div class="result-card" id="rc-salto">
+          <div class="rc-label">SALTO (BLOQUE)</div>
+          <div class="rc-val" id="rc-salto-val">—</div>
+          <div class="rc-icon">⬡</div>
+        </div>
+        <div class="result-card" id="rc-bits">
+          <div class="rc-label">BITS DE SUBRED</div>
+          <div class="rc-val" id="rc-bits-val">—</div>
+          <div class="rc-icon">⬡</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PANEL 4: TABLA DE SUBREDES ─── -->
+    <section class="panel panel-table" id="panel-table" style="display:none">
+      <div class="panel-header">
+        <span class="panel-icon">▦</span>
+        <h2>TABLA DE SUBREDES GENERADAS</h2>
+        <span class="panel-line"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="subnet-table" id="subnet-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>RED / SUBRED</th>
+              <th>PRIMERA IP</th>
+              <th>ÚLTIMA IP</th>
+              <th>BROADCAST</th>
+              <th>MÁSCARA</th>
+              <th>HOSTS</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       HUD NOTIFICATION TOAST
+  ═══════════════════════════════════════════ -->
+  <div class="hud-toast" id="hud-toast">
+    <div class="hud-toast-bar"></div>
+    <span class="hud-toast-icon" id="hud-toast-icon">⚠</span>
+    <span class="hud-toast-msg" id="hud-toast-msg">Mensaje del sistema</span>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="ftr">
+    <div class="ftr-line"></div>
+    <div class="ftr-content">
+      <span class="ftr-text">Clases de IP A B C &nbsp;·&nbsp; Derechos reservados</span>
+      <span class="ftr-text">3ro A INFORMATICA   &nbsp;·&nbsp; POLET SAILEMA</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
